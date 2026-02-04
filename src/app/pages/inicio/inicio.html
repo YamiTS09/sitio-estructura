@@ -1,0 +1,74 @@
+<div class="dashboard-container">
+
+  <!-- Hero Section -->
+  <header class="hero-section animate-fade-down">
+    <div class="hero-content">
+      <h1>Bienvenido al <span class="highlight">Sistema de Gestión</span></h1>
+      <p>Administra, documenta y explora la arquitectura de tu software con una interfaz moderna e intuitiva.</p>
+      <div class="hero-actions">
+        <a mat-raised-button color="primary" routerLink="/busqueda">
+          <mat-icon>search</mat-icon> Empezar Búsqueda
+        </a>
+        <a mat-stroked-button color="primary" routerLink="/mapa-sitio">
+          <mat-icon>account_tree</mat-icon> Ver Estructura
+        </a>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <mat-icon class="large-icon">dashboard</mat-icon>
+    </div>
+  </header>
+
+  <mat-divider class="section-divider"></mat-divider>
+
+  <!-- Quick Access Grid -->
+  <div class="dashboard-grid animate-fade-up">
+
+    <mat-card class="dashboard-card" routerLink="/menu">
+      <div class="card-icon-bg">
+        <mat-icon>menu</mat-icon>
+      </div>
+      <mat-card-header>
+        <mat-card-title>Navegación Intuitiva</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Explora cómo funcionan nuestros menús responsivos y persistentes.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <span class="action-text">Ir a Menú <mat-icon>arrow_forward</mat-icon></span>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="dashboard-card" routerLink="/breadcrumbs">
+      <div class="card-icon-bg color-2">
+        <mat-icon>linear_scale</mat-icon>
+      </div>
+      <mat-card-header>
+        <mat-card-title>Rutas y Guías</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Entiende la ubicación y jerarquía con nuestro sistema de breadcrumbs.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <span class="action-text">Ver Breadcrumbs <mat-icon>arrow_forward</mat-icon></span>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="dashboard-card" routerLink="/elementos">
+      <div class="card-icon-bg color-3">
+        <mat-icon>widgets</mat-icon>
+      </div>
+      <mat-card-header>
+        <mat-card-title>Catálogo UI</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Descubre los componentes y elementos visuales que componen el sistema.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <span class="action-text">Ver Elementos <mat-icon>arrow_forward</mat-icon></span>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+
+</div>

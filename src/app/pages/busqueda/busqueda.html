@@ -1,0 +1,117 @@
+<div class="search-container">
+
+  <header class="page-header animate-fade-down">
+    <h1 class="page-title">Centro de Búsqueda</h1>
+    <p class="page-subtitle">Encuentra documentación, páginas y secciones del sitio.</p>
+  </header>
+
+  <div class="search-grid">
+    <!-- Panel de Control (Izquierda) -->
+    <div class="control-panel animate-fade-right">
+
+      <!-- Búsqueda Principal -->
+      <mat-card class="search-card main-search">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon class="card-icon">search</mat-icon> Búsqueda Rápida
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="search-input-wrapper">
+            <mat-form-field appearance="outline" class="w-100 search-field">
+              <mat-label>Palabra clave...</mat-label>
+              <input matInput [(ngModel)]="query" (keyup.enter)="doSearch()" placeholder="Ej: menú, mapa...">
+              <button mat-icon-button matSuffix (click)="doSearch()" color="primary">
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
+          <div class="actions">
+            <button mat-stroked-button color="warn" (click)="clear()" class="w-100">
+              <mat-icon>restart_alt</mat-icon> Limpiar Filtros
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Filtros -->
+      <mat-card class="search-card filters-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon class="card-icon">tune</mat-icon> Filtros Avanzados
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="filters-content">
+
+          <div class="filter-group">
+            <label class="filter-label">Tipo de Contenido</label>
+            <mat-form-field appearance="outline" class="w-100 compact-field">
+              <mat-select [(ngModel)]="filters.type" (selectionChange)="doSearch()">
+                <mat-option value="todos">Todos los tipos</mat-option>
+                <mat-option value="pagina">Páginas</mat-option>
+                <mat-option value="seccion">Secciones</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Sección Del Sitio</label>
+            <mat-form-field appearance="outline" class="w-100 compact-field">
+              <mat-select [(ngModel)]="filters.section" (selectionChange)="doSearch()">
+                <mat-option value="todas">Todas las secciones</mat-option>
+                <mat-option *ngFor="let s of sections" [value]="s">{{ s }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Resultados (Derecha) -->
+    <div class="results-panel animate-fade-left">
+      <div class="results-header">
+        <h2>Resultados Encontrados</h2>
+        <mat-divider></mat-divider>
+      </div>
+
+      <ng-container *ngIf="results$ | async as results; else loading">
+
+        <div *ngIf="results.length === 0" class="empty-state">
+          <mat-icon class="empty-icon">manage_search</mat-icon>
+          <h3>Sin coincidencias</h3>
+          <p>Intenta ajustar tus filtros o busca con otro término.</p>
+        </div>
+
+        <div class="results-list" *ngIf="results.length > 0">
+          <mat-card *ngFor="let item of results; let i = index" class="result-item" [routerLink]="item.path"
+            [style.animation-delay]="i * 0.1 + 's'">
+            <div class="result-content">
+              <div class="result-icon">
+                <mat-icon color="primary">article</mat-icon>
+              </div>
+              <div class="result-info">
+                <h3 class="result-title">{{ item.title }}</h3>
+                <p class="result-desc">{{ item.description }}</p>
+                <div class="result-meta">
+                  <span class="badge type">{{ item.section }}</span>
+                </div>
+              </div>
+              <div class="result-arrow">
+                <mat-icon>chevron_right</mat-icon>
+              </div>
+            </div>
+          </mat-card>
+        </div>
+
+      </ng-container>
+
+      <ng-template #loading>
+        <div class="loading-state">
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

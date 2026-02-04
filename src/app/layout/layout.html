@@ -1,0 +1,89 @@
+<mat-toolbar class="topbar mat-elevation-z4">
+  <span class="brand">Sitio Estructura</span>
+
+  <span class="spacer"></span>
+
+  <!-- Desktop Menu -->
+  <nav class="desktop-menu">
+    <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a mat-button routerLink="/breadcrumbs" routerLinkActive="active">Breadcrumbs</a>
+    <a mat-button routerLink="/elementos" routerLinkActive="active">Elementos</a>
+    <a mat-button routerLink="/menu" routerLinkActive="active">Menu</a>
+    <a mat-button routerLink="/mapa-sitio" routerLinkActive="active">Mapa del sitio</a>
+    <a mat-button routerLink="/busqueda" routerLinkActive="active">Busqueda</a>
+  </nav>
+
+  <!-- Search Box -->
+  <form class="search-form" (submit)="$event.preventDefault(); goSearch()">
+    <input class="search-input" placeholder="Buscar..." [(ngModel)]="quickQuery" name="quickQuery" />
+    <button mat-icon-button type="submit" color="primary">
+      <mat-icon>search</mat-icon>
+    </button>
+  </form>
+
+  <!-- Mobile Menu Button -->
+  <button mat-icon-button class="mobile-menu-btn" [matMenuTriggerFor]="mobileMenu">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <mat-menu #mobileMenu="matMenu">
+    <a mat-menu-item routerLink="/">Inicio</a>
+    <a mat-menu-item routerLink="/breadcrumbs">Breadcrumbs</a>
+    <a mat-menu-item routerLink="/elementos">Elementos</a>
+    <a mat-menu-item routerLink="/menu">Menu</a>
+    <a mat-menu-item routerLink="/mapa-sitio">Mapa del sitio</a>
+    <a mat-menu-item routerLink="/busqueda">Busqueda</a>
+  </mat-menu>
+</mat-toolbar>
+
+<main class="content">
+  <app-breadcrumb></app-breadcrumb>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Floating Action Button -->
+<button mat-fab color="primary" class="fab-main" aria-label="Soporte" matTooltip="¿Necesitas ayuda?">
+  <mat-icon>forum</mat-icon>
+</button>
+
+<footer class="app-footer">
+  <div class="footer-content">
+
+    <div class="footer-section brand-section">
+      <div class="footer-logo">
+        <mat-icon>layers</mat-icon> <span>Sitio Estructura</span>
+      </div>
+      <p class="footer-desc">Plataforma de gestión de software optimizada para la productividad y el diseño.</p>
+    </div>
+
+    <div class="footer-section links-section">
+      <h4 class="footer-heading">Navegación</h4>
+      <a routerLink="/" class="footer-link">Inicio</a>
+      <a routerLink="/elementos" class="footer-link">Elementos UI</a>
+      <a routerLink="/mapa-sitio" class="footer-link">Mapa del Sitio</a>
+      <a routerLink="/busqueda" class="footer-link">Búsqueda</a>
+    </div>
+
+    <div class="footer-section contact-section">
+      <h4 class="footer-heading">Contacto</h4>
+      <div class="contact-item">
+        <mat-icon>person</mat-icon> <span>Sandra Yamileth</span>
+      </div>
+      <div class="contact-item">
+        <mat-icon>email</mat-icon> <span>yamilethja09@gmail.com</span>
+      </div>
+      <div class="social-icons">
+        <button mat-icon-button class="social-btn" matTooltip="GitHub"><mat-icon>code</mat-icon></button>
+        <button mat-icon-button class="social-btn" matTooltip="LinkedIn"><mat-icon>work</mat-icon></button>
+      </div>
+    </div>
+
+  </div>
+
+  <mat-divider class="footer-divider"></mat-divider>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 <strong>Sandra Yamileth</strong>. Todos los derechos reservados.</p>
+    <small class="tech-stack">Desarrollado con Angular & Material Design</small>
+  </div>
+</footer>

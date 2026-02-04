@@ -1,0 +1,91 @@
+<div class="doc-container">
+
+  <header class="doc-header animate-fade-down">
+    <div class="header-icon">
+      <mat-icon>menu_open</mat-icon>
+    </div>
+    <h1 class="doc-title">Navegación y Menús</h1>
+    <p class="doc-subtitle">Principios de usabilidad y adaptabilidad en la estructura del sitio.</p>
+  </header>
+
+  <div class="doc-grid animate-fade-up">
+
+    <!-- Tarjeta 1: Global -->
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">explore</mat-icon>
+        <mat-card-title>Navegación Global</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>La brújula principal del sitio. Accesible desde cualquier punto, asegura que el usuario siempre sepa dónde
+          está y a dónde puede ir.</p>
+        <div class="demo-box mt-3">
+          <nav class="vertical-nav">
+            <a routerLink="/" class="nav-item">
+              <mat-icon>home</mat-icon> Inicio
+            </a>
+            <a routerLink="/busqueda" class="nav-item">
+              <mat-icon>search</mat-icon> Buscar
+            </a>
+          </nav>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Tarjeta 2: Dropdowns -->
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">layers</mat-icon>
+        <mat-card-title>Menús Jerárquicos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Organizan contenido complejo mediante niveles desplegables, manteniendo la interfaz limpia y reduciendo la
+          carga cognitiva.</p>
+        <div class="demo-box mt-3 flex-center">
+          <button mat-stroked-button color="primary" [matMenuTriggerFor]="demoMenu">
+            Ver Categorías <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+          </button>
+          <mat-menu #demoMenu="matMenu">
+            <button mat-menu-item>
+              <mat-icon color="primary">account_tree</mat-icon>
+              <span>Estructura</span>
+            </button>
+            <button mat-menu-item>
+              <mat-icon color="primary">widgets</mat-icon>
+              <span>Componentes</span>
+            </button>
+          </mat-menu>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Tarjeta 3: Adaptabilidad -->
+    <mat-card class="feature-card wide-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">devices</mat-icon>
+        <mat-card-title>Diseño Responsivo</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="responsive-layout">
+          <div class="text-content">
+            <p>El sistema de navegación se transforma fluidamente entre dispositivos:</p>
+            <ul class="feature-list">
+              <li><strong>Desktop:</strong> Barra horizontal completa para acceso rápido.</li>
+              <li><strong>Mobile:</strong> Menú "Hamburguesa" lateral para optimizar espacio.</li>
+            </ul>
+          </div>
+          <div class="visual-content">
+            <div class="device-icons">
+              <mat-icon class="device desktop" matTooltip="Escritorio">desktop_windows</mat-icon>
+              <mat-icon class="arrow">arrow_forward</mat-icon>
+              <mat-icon class="device mobile" matTooltip="Móvil">smartphone</mat-icon>
+            </div>
+            <mat-progress-bar mode="determinate" value="100" class="mt-3"></mat-progress-bar>
+            <small class="text-muted center-text">Adaptabilidad 100%</small>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</div>

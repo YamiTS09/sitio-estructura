@@ -1,0 +1,138 @@
+<div class="style-guide-container">
+
+  <header class="page-header animate-fade-down">
+    <h1 class="page-title">Sistema de Diseño</h1>
+    <p class="page-subtitle">Guía de estilos y colección de componentes UI</p>
+  </header>
+
+  <mat-tab-group animationDuration="500ms" class="custom-tabs animate-fade-up">
+
+    <!-- Tab 1: Estructura Web (Contenido Original Mejorado) -->
+    <mat-tab label="Estructura Web">
+      <div class="tab-content">
+        <div class="elements-grid">
+
+          <mat-card class="element-card header-card">
+            <div class="card-indicator"></div>
+            <mat-card-header>
+              <mat-icon class="card-icon">web_asset</mat-icon>
+              <mat-card-title>Cabecera (Header)</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>El punto de orientación principal. Contiene la identidad de marca, navegación global y herramientas de
+                búsqueda.</p>
+              <div class="mini-preview header-preview"></div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="element-card body-card">
+            <div class="card-indicator"></div>
+            <mat-card-header>
+              <mat-icon class="card-icon">dashboard_customize</mat-icon>
+              <mat-card-title>Cuerpo (Body)</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>El contenedor del contenido principal. Dinámico, interactivo y enfocado en la experiencia del usuario.
+              </p>
+              <div class="mini-preview body-preview"></div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="element-card footer-card">
+            <div class="card-indicator"></div>
+            <mat-card-header>
+              <mat-icon class="card-icon">info</mat-icon>
+              <mat-card-title>Pie de Página (Footer)</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Información legal, enlaces secundarios y mapas del sitio. Anclado al final de la experiencia.</p>
+              <div class="mini-preview footer-preview"></div>
+            </mat-card-content>
+          </mat-card>
+
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Tab 2: Paleta y Tipografía -->
+    <mat-tab label="Identidad Visual">
+      <div class="tab-content">
+
+        <div class="section-title">Paleta de Colores</div>
+        <div class="color-grid">
+          <div class="color-swatch primary" *ngFor="let c of colors">
+            <div class="swatch-bg" [style.background]="c.hex"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">{{c.name}}</span>
+              <span class="swatch-hex">{{c.hex}}</span>
+            </div>
+          </div>
+        </div>
+
+        <mat-divider class="my-4"></mat-divider>
+
+        <div class="section-title">Tipografía</div>
+        <div class="typography-showcase">
+          <h1>H1 - Encabezado Principal (Roboto 3rem)</h1>
+          <h2>H2 - Subtítulo de Sección (Roboto 2.5rem)</h2>
+          <h3>H3 - Título de Tarjeta (Roboto 1.5rem)</h3>
+          <p class="body-text">P - Texto de cuerpo estándar. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <small>Caption - Texto pequeño para detalles auxiliares.</small>
+        </div>
+
+      </div>
+    </mat-tab>
+
+    <!-- Tab 3: Componentes UI -->
+    <mat-tab label="Componentes UI">
+      <div class="tab-content">
+
+        <div class="component-group">
+          <h3>Botones</h3>
+          <div class="demo-row">
+            <button mat-raised-button color="primary">Primary</button>
+            <button mat-stroked-button color="primary">Stroked</button>
+            <button mat-flat-button color="accent">Accent</button>
+            <button mat-icon-button color="primary"><mat-icon>favorite</mat-icon></button>
+            <button mat-fab color="primary"><mat-icon>add</mat-icon></button>
+          </div>
+        </div>
+
+        <div class="component-group">
+          <h3>Formularios</h3>
+          <div class="demo-row wrap">
+            <mat-form-field appearance="outline">
+              <mat-label>Input Estándar</mat-label>
+              <input matInput placeholder="Escribe algo...">
+              <mat-icon matSuffix>edit</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Selección</mat-label>
+              <mat-select>
+                <mat-option value="1">Opción 1</mat-option>
+                <mat-option value="2">Opción 2</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="component-group">
+          <h3>Indicadores</h3>
+          <div class="demo-column">
+            <mat-chip-listbox>
+              <mat-chip-option selected>Diseño</mat-chip-option>
+              <mat-chip-option>Desarrollo</mat-chip-option>
+              <mat-chip-option color="warn">UI/UX</mat-chip-option>
+            </mat-chip-listbox>
+            <mat-progress-bar mode="indeterminate" class="mt-3"></mat-progress-bar>
+          </div>
+        </div>
+
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+
+</div>

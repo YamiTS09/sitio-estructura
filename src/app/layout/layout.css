@@ -1,0 +1,265 @@
+/* --- Sticky Header & Glassmorphism --- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    color: #333;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: var(--header-height, 64px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color, #673ab7);
+    margin-right: 20px;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+/* --- Desktop Menu --- */
+.desktop-menu {
+    display: flex;
+    gap: 8px;
+}
+
+.desktop-menu a {
+    color: #555;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.desktop-menu a:hover {
+    background-color: rgba(103, 58, 183, 0.08);
+    /* Purple tint */
+    color: var(--primary-color);
+}
+
+.desktop-menu a.active {
+    background-color: rgba(103, 58, 183, 0.12);
+    color: var(--primary-color);
+}
+
+/* --- Mobile Menu & Responsive --- */
+.mobile-menu-btn {
+    display: none;
+    /* Hidden on desktop */
+}
+
+@media (max-width: 768px) {
+    .desktop-menu {
+        display: none;
+        /* Hide links on mobile */
+    }
+
+    .mobile-menu-btn {
+        display: block;
+        /* Show hamburger on mobile */
+    }
+
+    .search-input {
+        width: 120px;
+        /* Smaller search on mobile */
+    }
+}
+
+/* --- Search Form --- */
+.search-form {
+    display: flex;
+    align-items: center;
+    margin-left: 16px;
+    background: #f1f1f1;
+    padding: 2px 8px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.search-form:focus-within {
+    background: white;
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    padding: 4px;
+    color: #333;
+}
+
+/* --- Animación de entrada para el contenido --- */
+.content {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInPage 0.8s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Input de búsqueda con enfoque Morado --- */
+.form-control:focus {
+    border-color: #6a1b9a;
+    /* Al hacer clic, el borde se vuelve morado */
+    box-shadow: 0 0 0 0.2rem rgba(106, 27, 154, 0.15);
+    /* Resplandor suave morado */
+    outline: none;
+}
+
+/* --- Botón Primario Morado --- */
+.btn-primary {
+    background-color: #6a1b9a !important;
+    border-color: #6a1b9a !important;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #4a148c !important;
+    /* Un morado más oscuro al pasar el mouse */
+    transform: scale(1.05);
+}
+
+/* --- FAB --- */
+.fab-main {
+    position: fixed !important;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    box-shadow: 0 6px 16px rgba(103, 58, 183, 0.3) !important;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.fab-main:hover {
+    transform: scale(1.1);
+}
+
+/* --- Footer Light Mode --- */
+.app-footer {
+    background: #ffffff;
+    color: #333;
+    padding: 60px 20px 20px;
+    margin-top: 60px;
+    border-top: 2px solid #e0e0e0;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+/* Brand Section */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #673ab7;
+    /* Primary Purple */
+}
+
+.footer-desc {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+/* Headings */
+.footer-heading {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* Links */
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-link {
+    color: #555;
+    text-decoration: none;
+    transition: all 0.2s;
+    width: fit-content;
+}
+
+.footer-link:hover {
+    color: #673ab7;
+    transform: translateX(5px);
+    font-weight: 500;
+}
+
+/* Contact */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.social-icons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.social-btn {
+    background: #f5f5f5;
+    color: #673ab7;
+    border: 1px solid #eee;
+}
+
+.social-btn:hover {
+    background: #673ab7;
+    color: white;
+}
+
+/* Bottom */
+.footer-divider {
+    border-color: #eee !important;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    text-align: center;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tech-stack {
+    font-size: 0.8rem;
+    color: #999;
+}

@@ -1,0 +1,99 @@
+<div class="doc-container">
+
+  <header class="doc-header animate-fade-down">
+    <div class="header-icon">
+      <mat-icon>linear_scale</mat-icon>
+    </div>
+    <h1 class="doc-title">Breadcrumbs y Rutas</h1>
+    <p class="doc-subtitle">Mejorando la orientación del usuario y el SEO.</p>
+  </header>
+
+  <div class="doc-grid animate-fade-up">
+
+    <!-- Card 1: Definition -->
+    <mat-card class="feature-card wide-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">info</mat-icon>
+        <mat-card-title>¿Qué son las "Migas de Pan"?</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-layout">
+          <p>Son sistemas de navegación secundaria que revelan la ubicación del usuario dentro de la jerarquía del
+            sitio. Vitales para UX y para que Google entienda la estructura de tu web.</p>
+          <div class="crumb-demo">
+            <span class="crumb-item">Inicio</span>
+            <span class="separator">/</span>
+            <span class="crumb-item">Categoría</span>
+            <span class="separator">/</span>
+            <span class="crumb-item active">Página Actual</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card 2: Hierarchy -->
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">account_tree</mat-icon>
+        <mat-card-title>1. Basadas en Jerarquía</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="mb-3">Muestran la estructura estática del sitio, independientemente de cómo llegó el usuario.</p>
+        <div class="example-box">
+          <span class="path-label">Estructura Fija</span>
+          <div class="breadcrumb-preview">
+            <span class="link">Inicio</span> <mat-icon>chevron_right</mat-icon>
+            <span class="link">Blog</span> <mat-icon>chevron_right</mat-icon>
+            <strong>Tecnología</strong>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card 3: History -->
+    <mat-card class="feature-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">history</mat-icon>
+        <mat-card-title>2. Basadas en Historial</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="mb-3">Dinámicas. Reflejan el camino exacto que recorrió el usuario para llegar al destino.</p>
+        <div class="example-box">
+          <span class="path-label">Ruta de Navegación</span>
+          <div class="breadcrumb-preview">
+            <span class="link">Home</span> <mat-icon>chevron_right</mat-icon>
+            <span class="link">Search</span> <mat-icon>chevron_right</mat-icon>
+            <strong>Result #42</strong>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Card 4: Attributes -->
+    <mat-card class="feature-card wide-card">
+      <mat-card-header>
+        <mat-icon class="card-icon">filter_list</mat-icon>
+        <mat-card-title>3. Basadas en Atributos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Comunes en E-commerce. Muestran los filtros y categorías aplicadas a un producto o listado.</p>
+        <div class="filter-chips">
+          <span class="chip">Zapatos</span>
+          <span class="connector">+</span>
+          <span class="chip">Deportivos</span>
+          <span class="connector">+</span>
+          <span class="chip">Adidas</span>
+          <div class="arrow-indicator">
+            <mat-icon>arrow_downward</mat-icon>
+          </div>
+          <div class="breadcrumb-preview mt-2">
+            <span class="link">Todos</span> <mat-icon>chevron_right</mat-icon>
+            <span class="link">Calzado</span> <mat-icon>chevron_right</mat-icon>
+            <strong>Adidas Sport 2024</strong>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</div>

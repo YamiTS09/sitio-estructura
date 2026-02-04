@@ -1,0 +1,44 @@
+/* Breadcrumb Container */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  margin: 16px 0;
+  background-color: #fff;
+  border-radius: 20px;
+  /* Rounded corners as requested */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+}
+
+/* Links */
+.breadcrumb a {
+  text-decoration: none;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.breadcrumb a:hover {
+  background-color: rgba(103, 58, 183, 0.1);
+  color: #673ab7;
+}
+
+/* Separator */
+.separator {
+  margin: 0 4px;
+  color: #bbb;
+  font-size: 12px;
+}
+
+/* Current Item */
+.current {
+  font-weight: 600;
+  color: #673ab7;
+  /* Primary color */
+  padding: 4px 8px;
+  background-color: rgba(103, 58, 183, 0.05);
+  border-radius: 6px;
+}

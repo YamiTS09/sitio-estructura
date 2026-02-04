@@ -1,0 +1,67 @@
+<div class="sitemap-container">
+
+  <header class="page-header animate-fade-down">
+    <h1 class="page-title">Mapa del Sitio</h1>
+    <p class="page-subtitle">Explora la estructura completa de nuestra plataforma.</p>
+  </header>
+
+  <div class="map-grid animate-fade-up">
+
+    <!-- Renderizado dinámico de secciones -->
+    <mat-card class="map-section-card" *ngFor="let section of siteMapData; let i = index"
+      [style.animation-delay]="i * 0.1 + 's'">
+      <div class="card-header-styled">
+        <div class="icon-circle">
+          <mat-icon>{{ section.icon }}</mat-icon>
+        </div>
+        <span class="header-title">{{ section.section }}</span>
+      </div>
+
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item *ngFor="let link of section.links">
+            <mat-icon matListItemIcon class="link-icon animate-pulse">subdirectory_arrow_right</mat-icon>
+            <a matListItemTitle [routerLink]="link.path" class="map-link">{{ link.label }}</a>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button color="primary" [routerLink]="section.links[0].path">
+          Ir a Sección <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+
+  <mat-divider class="my-5"></mat-divider>
+
+  <!-- Accordion de Información Técnica -->
+  <div class="technical-info animate-fade-up">
+    <h2 class="section-title">Información Técnica del Sitemap</h2>
+
+    <mat-accordion class="custom-accordion">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon class="mr-2">code</mat-icon> XML vs HTML
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>Este mapa HTML está diseñado para la navegación humana. Los sitemaps XML se generan automáticamente para los
+          rastreadores de motores de búsqueda.</p>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon class="mr-2">update</mat-icon> Frecuencia de Actualización
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <p>La estructura se actualiza en tiempo real con cada despliegue de la aplicación, asegurando que no haya
+          enlaces rotos.</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+
+</div>
